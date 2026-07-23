@@ -3,8 +3,6 @@
     import * as Breadcrumb from "$lib/components/ui/breadcrumb/index.js";
     import { Separator } from "$lib/components/ui/separator/index.js";
     import * as Sidebar from "$lib/components/ui/sidebar/index.js";
-
-    let page = $state("script");
 </script>
 
 <Sidebar.Provider style="--sidebar-width: 350px;">
@@ -25,10 +23,6 @@
                 </Breadcrumb.List>
             </Breadcrumb.Root>
         </header>
-        <div class="flex flex-1 flex-col gap-4 p-4">
-            {#each Array.from({ length: 24 }) as _, index (index)}
-                <div class="bg-muted/50 aspect-video h-12 w-full rounded-lg"></div>
-            {/each}
-        </div>
+        <div class="flex flex-1 flex-col gap-4 p-4"></div>
     </Sidebar.Inset>
 </Sidebar.Provider>

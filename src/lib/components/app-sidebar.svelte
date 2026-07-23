@@ -1,51 +1,50 @@
 <script lang="ts">
-    import { useSidebar } from "$lib/components/ui/sidebar/index.js";
-    const sidebar = useSidebar();
-
-    import ChevronUp from "@lucide/svelte/icons/chevron-up";
     import CalendarIcon from "@lucide/svelte/icons/calendar";
     import HouseIcon from "@lucide/svelte/icons/house";
     import InboxIcon from "@lucide/svelte/icons/inbox";
     import SearchIcon from "@lucide/svelte/icons/search";
     import SettingsIcon from "@lucide/svelte/icons/settings";
     import * as Sidebar from "$lib/components/ui/sidebar/index.js";
-    import * as DropdownMenu from "$lib/components/ui/dropdown-menu/index.js";
     import * as Kbd from "$lib/components/ui/kbd/index.js";
     import TeamSwitcher from "$lib/components/team-switcher.svelte";
 
-    // Menu items.
-    const items = [
+    // import()
+    import { type Pathname } from "$app/types";
+    import { type LucideProps } from "@lucide/svelte";
+    import { type Component } from "svelte";
+
+    const items: { title: string; url: Pathname; icon: Component<LucideProps, object, "">; kbd: string; notifications: number }[] = [
         {
             title: "Script",
-            url: "#",
+            url: "/script",
             icon: HouseIcon,
             kbd: "ctrl+b",
             notifications: 3,
         },
         {
             title: "Messages",
-            url: "#",
+            url: "/messages",
             icon: InboxIcon,
             kbd: "ctrl+b",
             notifications: 7,
         },
         {
             title: "Reports",
-            url: "#",
+            url: "/reports",
             icon: CalendarIcon,
             kbd: "ctrl+b",
             notifications: 2,
         },
         {
             title: "Context",
-            url: "#",
+            url: "/context",
             icon: SearchIcon,
             kbd: "ctrl+b",
             notifications: 0,
         },
         {
             title: "Settings",
-            url: "#",
+            url: "/settings",
             icon: SettingsIcon,
             kbd: "ctrl+b",
             notifications: 0,
@@ -56,6 +55,8 @@
         { name: "lol", logo: null, plan: "badass" },
         { name: "kiss my ass", logo: null, plan: "badass" },
     ];
+
+    import { resolve } from "$app/paths";
 </script>
 
 <Sidebar.Root>
@@ -69,7 +70,7 @@
                     <Sidebar.MenuItem>
                         <Sidebar.MenuButton>
                             {#snippet child({ props })}
-                                <a href={item.url} {...props}>
+                                <a href={resolve(item.url)} {...props}>
                                     <item.icon />
                                     <span>{item.title}</span>
                                     <Sidebar.MenuBadge>
