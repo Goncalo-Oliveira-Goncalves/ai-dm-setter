@@ -13,7 +13,15 @@ it's always this page with all the variables, the href knows the most recent one
     const platform_name = page.params.platform_name;
     const test_index = page.params.test_index;
     const variant_index = page.params.variant_index;
-    const message_index = page.params.message_index;
+
+    let messageToggles = $state(/* ??? */); // index of messages in the tree: [1, 1, 3, 1, 2...]
+    let messageArray = $state([]); // packs a lot of data in the order of the messagee, probably [{data}, {data}]
+
+    async function array_build(event: Event) {
+        event.preventDefault(); // what does this do?
+
+        messageArray.push(await invoke("array_build", { messageToggles }));
+    }
 </script>
 
 <Sidebar.Provider style="--sidebar-width: 350px;">
@@ -46,8 +54,6 @@ it's always this page with all the variables, the href knows the most recent one
                 </Breadcrumb.List>
             </Breadcrumb.Root>
         </header>
-        <div class="flex flex-1 flex-col gap-4 p-4">
-            
-        </div>
+        <div class="flex flex-1 flex-col gap-4 p-4"></div>
     </Sidebar.Inset>
 </Sidebar.Provider>

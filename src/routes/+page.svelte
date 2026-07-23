@@ -5,7 +5,6 @@
     import * as Sidebar from "$lib/components/ui/sidebar/index.js";
 
     import { resolve } from "$app/paths";
-
 </script>
 
 <Sidebar.Provider style="--sidebar-width: 350px;">
